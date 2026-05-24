@@ -1,0 +1,24 @@
+services:
+  fitness-backend:
+    build:
+      context: ./backend
+    container_name: fitness-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  fitness-frontend:
+    build:
+      context: ./frontend
+    container_name: fitness-frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - fitness-backend
+    environment:
+      - PYTHONUNBUFFERED=1
